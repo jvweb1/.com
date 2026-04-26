@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jvweb — Votre croissance, notre mission</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --blue-mid: #BFDBFE;
+    --blue-dark: #1D4ED8;
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+    --bg: #F8FAFF;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Manrope', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--text); }
+  .logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta { background: var(--blue) !important; color: #fff !important; padding: 0.55rem 1.4rem; border-radius: 8px; font-weight: 600 !important; }
+  .nav-cta:hover { background: var(--blue-dark) !important; }
+
+  .hero {
+    padding: 6rem 5% 5rem;
+    background: linear-gradient(160deg, var(--white) 55%, var(--blue-light) 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--blue-light); color: var(--blue);
+    border: 1px solid var(--blue-mid);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;
+    padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1.8rem;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--text); margin-bottom: 1.2rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--blue); }
+  .hero p { font-size: 1.05rem; color: var(--muted); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.8; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: #fff; font-weight: 600;
+    padding: 0.85rem 2rem; border-radius: 8px; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s; font-family: 'Manrope', sans-serif;
+  }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,99,235,0.2); }
+  .btn-outline {
+    background: transparent; color: var(--blue); font-weight: 600;
+    padding: 0.85rem 2rem; border-radius: 8px; font-size: 0.95rem;
+    text-decoration: none; border: 1.5px solid var(--blue-mid); transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--blue-light); }
+
+  .stats {
+    display: flex; justify-content: center;
+    max-width: 700px; margin: 3.5rem auto 0;
+    background: var(--white); border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(37,99,235,0.06);
+    overflow: hidden;
+  }
+  .stat { flex: 1; padding: 1.5rem; text-align: center; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--blue); line-height: 1; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; font-weight: 500; }
+
+  section { padding: 5rem 5%; }
+  .center { text-align: center; }
+  .tag {
+    display: inline-block;
+    background: var(--blue-light); color: var(--blue);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px;
+    padding: 0.3rem 1rem; border-radius: 50px; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; line-height: 1.15; color: var(--text); margin-bottom: 0.8rem;
+  }
+  .sec-sub { font-size: 0.98rem; color: var(--muted); line-height: 1.8; max-width: 520px; margin: 0 auto; }
+
+  .services { background: var(--bg); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem; margin-top: 3rem; max-width: 1100px; margin-left: auto; margin-right: auto;
+  }
+  .srv-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem 1.75rem; transition: all 0.25s;
+  }
+  .srv-card:hover { border-color: var(--blue-mid); box-shadow: 0 8px 28px rgba(37,99,235,0.08); transform: translateY(-3px); }
+  .srv-icon { width: 48px; height: 48px; background: var(--blue-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+  .srv-icon svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .srv-card h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; }
+  .srv-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  .avis { background: var(--white); }
+  .avis-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem; margin-top: 3rem; max-width: 1100px; margin-left: auto; margin-right: auto;
+  }
+  .avis-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.75rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .stars { color: var(--blue); font-size: 0.85rem; letter-spacing: 2px; }
+  .avis-text { font-size: 0.92rem; color: var(--text); line-height: 1.75; font-style: italic; flex: 1; }
+  .avis-author { display: flex; align-items: center; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .av-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--blue-light); border: 1.5px solid var(--blue-mid); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: var(--blue); flex-shrink: 0; }
+  .av-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+  .av-role { font-size: 0.78rem; color: var(--muted); }
+  .av-result { font-size: 0.75rem; font-weight: 600; color: var(--blue); background: var(--blue-light); padding: 0.2rem 0.7rem; border-radius: 50px; display: inline-block; margin-bottom: 0.2rem; }
+
+  .contact { background: var(--blue-light); }
+  .contact-wrap {
+    max-width: 680px; margin: 3rem auto 0;
+    background: var(--white); border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(37,99,235,0.08);
+    padding: 3rem;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+  .field input, .field textarea, .field select {
+    background: var(--bg); border: 1.5px solid var(--border);
+    color: var(--text); padding: 0.75rem 1rem; border-radius: 9px;
+    font-family: 'Manrope', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); background: var(--white); }
+  .field input::placeholder, .field textarea::placeholder { color: #CBD5E1; }
+  .field textarea { resize: vertical; min-height: 110px; }
+  .field select option { background: var(--white); }
+  .form-submit {
+    width: 100%; background: var(--blue); color: #fff; font-weight: 600;
+    padding: 0.95rem; border-radius: 9px; border: none;
+    font-family: 'Manrope', sans-serif; font-size: 0.95rem;
+    cursor: pointer; transition: all 0.2s; margin-top: 0.5rem;
+    display: flex; justify-content: center; align-items: center; gap: 0.5rem;
+  }
+  .form-submit:hover { background: var(--blue-dark); box-shadow: 0 6px 20px rgba(37,99,235,0.25); }
+  .form-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 0.75rem; }
+
+  footer {
+    background: var(--text); color: #94A3B8;
+    padding: 2rem 5%;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo { color: #fff; font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+  footer .logo span { color: #60A5FA; }
+  footer p { font-size: 0.82rem; }
+  footer .fl { display: flex; gap: 2rem; }
+  footer .fl a { font-size: 0.82rem; color: #94A3B8; text-decoration: none; transition: color 0.2s; }
+  footer .fl a:hover { color: #fff; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .hero h1, .hero p, .hero-btns, .stats { animation: fadeUp 0.7s ease both; }
+  .hero p { animation-delay: 0.1s; }
+  .hero-btns { animation-delay: 0.2s; }
+  .stats { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">jv<span>web</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#avis">Avis clients</a></li>
+    <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Développement commercial</div>
+  <h1>Votre croissance,<br><em>notre mission.</em></h1>
+  <p>Nous aidons les entreprises à augmenter leur chiffre d'affaires : recrutement, stratégie, contenu. Des résultats concrets, rapidement.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Démarrer gratuitement</a>
+    <a href="#services" class="btn-outline">Nos services</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">+38%</div><div class="stat-lbl">CA moyen généré</div></div>
+    <div class="stat"><div class="stat-num">120+</div><div class="stat-lbl">Clients accompagnés</div></div>
+    <div class="stat"><div class="stat-num">21j</div><div class="stat-lbl">Premiers résultats</div></div>
+    <div class="stat"><div class="stat-num">94%</div><div class="stat-lbl">Satisfaction client</div></div>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="center">
+    <span class="tag">Nos services</span>
+    <h2 class="sec-title">Tout ce qu'il faut pour<br>développer votre commerce</h2>
+    <p class="sec-sub">Nous intervenons là où c'est nécessaire pour faire croître votre activité.</p>
+  </div>
+  <div class="services-grid">
+    <div class="srv-card">
+      <div class="srv-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>Stratégie commerciale</h3>
+      <p>Analyse de votre marché et mise en place d'un plan d'action pour augmenter votre chiffre d'affaires.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>Recrutement de talents</h3>
+      <p>On vous trouve les bons profils : monteurs vidéo, graphistes, commerciaux, assistants — rapidement.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <h3>Création de contenu</h3>
+      <p>Vidéo, photo, graphisme, rédaction — on produit du contenu qui attire vos clients et renforce votre image.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <h3>Prospection & leads</h3>
+      <p>Identification et qualification de nouveaux clients potentiels pour alimenter votre pipeline en continu.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <h3>Audit & diagnostic</h3>
+      <p>On analyse votre situation commerciale et identifie les leviers de croissance à activer en priorité.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <h3>Suivi & reporting</h3>
+      <p>Rapport régulier sur les résultats obtenus, pour que vous sachiez exactement où en est votre croissance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="center">
+    <span class="tag">Avis clients</span>
+    <h2 class="sec-title">Ils nous ont fait confiance</h2>
+    <p class="sec-sub">Des dirigeants qui ont vu leur activité progresser grâce à notre accompagnement.</p>
+  </div>
+  <div class="avis-grid">
+    <div class="avis-card">
+      <div><div class="av-result">+41% de CA en 6 mois</div><div class="stars">★★★★★</div></div>
+      <p class="avis-text">"jvweb a complètement transformé notre approche commerciale. Ils ont recruté notre graphiste, restructuré notre stratégie et mis en place la prospection. Résultat concret en moins de 6 mois."</p>
+      <div class="avis-author">
+        <div class="av-avatar">ML</div>
+        <div><div class="av-name">Marc L.</div><div class="av-role">Dirigeant, agence événementielle — Lyon</div></div>
+      </div>
+    </div>
+    <div class="avis-card">
+      <div><div class="av-result">Profil trouvé en 12 jours</div><div class="stars">★★★★★</div></div>
+      <p class="avis-text">"On cherchait un monteur vidéo depuis des mois. jvweb a trouvé le profil parfait en 12 jours. Sérieux, réactif, et vraiment à l'écoute de nos besoins."</p>
+      <div class="avis-author">
+        <div class="av-avatar">SC</div>
+        <div><div class="av-name">Sophie C.</div><div class="av-role">CEO, e-commerce — Paris</div></div>
+      </div>
+    </div>
+    <div class="avis-card">
+      <div><div class="av-result">+29% dès le 1er trimestre</div><div class="stars">★★★★★</div></div>
+      <p class="avis-text">"L'audit qu'ils ont réalisé a mis en lumière des opportunités qu'on n'avait jamais envisagées. Des recommandations claires et des résultats visibles très rapidement."</p>
+      <div class="avis-author">
+        <div class="av-avatar">TR</div>
+        <div><div class="av-name">Thomas R.</div><div class="av-role">Associé, cabinet de conseil — Marseille</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="center">
+    <span class="tag">Contact</span>
+    <h2 class="sec-title">Parlons de votre projet</h2>
+    <p class="sec-sub">Premier échange gratuit. On vous répond sous 24h.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="form-grid">
+      <div class="field"><label>Prénom</label><input type="text" placeholder="Jean"></div>
+      <div class="field"><label>Nom</label><input type="text" placeholder="Dupont"></div>
+      <div class="field full"><label>Email</label><input type="email" placeholder="jean@monentreprise.fr"></div>
+      <div class="field full">
+        <label>Votre secteur d'activité</label>
+        <select>
+          <option value="">Sélectionner...</option>
+          <option>E-commerce</option>
+          <option>Services B2B</option>
+          <option>Artisanat / TPE</option>
+          <option>Communication / Marketing</option>
+          <option>Consulting</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="field full"><label>Votre besoin</label><textarea placeholder="Décrivez brièvement ce que vous souhaitez développer..."></textarea></div>
+    </div>
+    <button class="form-submit">Envoyer ma demande →</button>
+    <p class="form-note">Sans engagement — Premier échange offert</p>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">jv<span>web</span></div>
+  <div class="fl">
+    <a href="#">Mentions légales</a>
+    <a href="#">Confidentialité</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p>© 2025 jvweb — Tous droits réservés</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.srv-card, .avis-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
